@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ayushlms
+    env: docker
+    dockerfilePath: src/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        value: file:/data/app_db.sqlite
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: sqlite-data
+      mountPath: /data
+      sizeGB: 1
