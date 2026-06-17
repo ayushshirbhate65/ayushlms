@@ -8,6 +8,6 @@ export async function GET() {
     await db.select({ id: users.id }).from(users).limit(1);
     return Response.json({ ok: true });
   } catch (err) {
-    return Response.json({ ok: false, error: err?.message || String(err) }, { status: 500 });
+    return Response.json({ ok: false, error: (err as any)?.message || String(err) }, { status: 500 });
   }
 }
