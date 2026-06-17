@@ -7,7 +7,7 @@ export async function GET() {
   try {
     await db.select({ id: users.id }).from(users).limit(1);
     return Response.json({ ok: true });
-  } catch {
-    return Response.json({ ok: false }, { status: 500 });
+  } catch (err) {
+    return Response.json({ ok: false, error: err?.message || String(err) }, { status: 500 });
   }
 }
